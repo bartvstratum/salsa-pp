@@ -496,11 +496,10 @@ namespace Salsa
 
             if (coagulate_aer)
             {
+                // The equal 2b bin collects the largest 2a bin too.
                 if (b < aer_2a_end-1)
-                {
                     accumulate_sink(sink, kernel_aa, number, b, b+1, aer_2a_end, one);
-                    accumulate_sink(sink, kernel_aa, number, b, b_2b, aer_2b_end, one);
-                }
+                accumulate_sink(sink, kernel_aa, number, b, b_2b, aer_2b_end, one);
                 accumulate_sink(sink_self, kernel_aa, number, b, b, b+1, half);
             }
 
@@ -548,10 +547,8 @@ namespace Salsa
             if (coagulate_aer)
             {
                 if (b < aer_2b_end-1)
-                {
                     accumulate_sink(sink, kernel_aa, number, b, b+1, aer_2b_end, one);
-                    accumulate_sink(sink, kernel_aa, number, b, b_2a, aer_2a_end, one);
-                }
+                accumulate_sink(sink, kernel_aa, number, b, b_2a, aer_2a_end, one);
                 accumulate_sink(sink_self, kernel_aa, number, b, b, b+1, half);
             }
 
@@ -677,11 +674,10 @@ namespace Salsa
             // Collection by larger cloud bins in both regimes, and self collection.
             if (coagulate_cld)
             {
+                // The equal bin of the other regime collects the largest bin too.
                 if (b < own_end-1)
-                {
                     accumulate_sink(sink, kernel_cc, number, b, b+1, own_end, one);
-                    accumulate_sink(sink, kernel_cc, number, b, b_other, other_end, one);
-                }
+                accumulate_sink(sink, kernel_cc, number, b, b_other, other_end, one);
 
                 if (autoconversion)
                     precip_formation(sink_self, b, b, b+1, fix_coag_self(b));

@@ -105,10 +105,10 @@ MODULE mo_salsa_coagulation_processes
 
          IF (lscgaa) THEN
             ! Collision with larger aerosol in regime 2a and larger or equal aerosol in 2b
-            IF ( kk < fn2a) THEN
+            ! (the equal 2b bin collects the largest 2a bin too)
+            IF ( kk < fn2a) &
                CALL accumulateSink(kbdim,klev,nbins,nbins,kk,kk+1,fn2a,zccaa,aero,zminusterm,1)
-               CALL accumulateSink(kbdim,klev,nbins,nbins,kk,index_b,fn2b,zccaa,aero,zminusterm,1)
-            END IF
+            CALL accumulateSink(kbdim,klev,nbins,nbins,kk,index_b,fn2b,zccaa,aero,zminusterm,1)
 
             ! Self collection
             CALL accumulateSink(kbdim,klev,nbins,nbins,kk,kk,kk,zccaa,aero,zminus_self,1,multp=0.5)
@@ -168,10 +168,9 @@ MODULE mo_salsa_coagulation_processes
 
          IF (lscgaa) THEN
             ! Collision with larger aerosol in regime 2b and larger or equal in 2a
-            IF ( kk < fn2b) THEN
+            IF ( kk < fn2b) &
                CALL accumulateSink(kbdim,klev,nbins,nbins,kk,kk+1,fn2b,zccaa,aero,zminusterm,1)
-               CALL accumulateSink(kbdim,klev,nbins,nbins,kk,index_a,fn2a,zccaa,aero,zminusterm,1)
-            END IF
+            CALL accumulateSink(kbdim,klev,nbins,nbins,kk,index_a,fn2a,zccaa,aero,zminusterm,1)
 
             ! Self collection
             CALL accumulateSink(kbdim,klev,nbins,nbins,kk,kk,kk,zccaa,aero,zminus_self,1,multp=0.5)
@@ -262,10 +261,10 @@ MODULE mo_salsa_coagulation_processes
          
          ! Collection by larger droplet bins in a and b, and self collection
          IF (lscgcc) THEN
-            IF (kk < fca%cur) THEN
+            ! (the equal b bin collects the largest a bin too)
+            IF (kk < fca%cur) &
                CALL accumulateSink(kbdim,klev,ncld,ncld,kk,kk+1,fca%cur,zcccc,cloud,zminusterm,2)
-               CALL accumulateSink(kbdim,klev,ncld,ncld,kk,index_b,fcb%cur,zcccc,cloud,zminusterm,2)
-            END IF
+            CALL accumulateSink(kbdim,klev,ncld,ncld,kk,index_b,fcb%cur,zcccc,cloud,zminusterm,2)
 
             IF (lsauto%state .AND. lsauto%mode == 1) THEN
                fix_coag = (max(1. - ptstep*(0.5*zcccc(1,1,kk,kk)*cloud(1,1,kk)%numc**2 / &
@@ -350,10 +349,9 @@ MODULE mo_salsa_coagulation_processes
          
          ! Collection by larger droplet bins in a and b, and self collection
          IF (lscgcc) THEN
-            IF (kk < fcb%cur) THEN
+            IF (kk < fcb%cur) &
                CALL accumulateSink(kbdim,klev,ncld,ncld,kk,kk+1,fcb%cur,zcccc,cloud,zminusterm,2)
-               CALL accumulateSink(kbdim,klev,ncld,ncld,kk,index_a,fca%cur,zcccc,cloud,zminusterm,2)
-            END IF
+            CALL accumulateSink(kbdim,klev,ncld,ncld,kk,index_a,fca%cur,zcccc,cloud,zminusterm,2)
 
             IF (lsauto%state .AND. lsauto%mode == 1) THEN
                fix_coag = (max(1. - ptstep*(0.5*zcccc(1,1,kk,kk)*cloud(1,1,kk)%numc**2 / &
